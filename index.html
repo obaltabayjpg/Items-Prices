@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🔥</text></svg>">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Items & Prices</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ===== ПЕРЕМЕННЫЕ ДЛЯ ТЕМ ===== */
+    :root {
+      --bg-base: #0a0a0a;
+      --text-primary: #f0f0f0;
+      --text-secondary: rgba(255,255,255,0.7);
+      --text-muted: rgba(255,255,255,0.5);
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --card-hover-bg: rgba(255, 255, 255, 0.11);
+      --card-hover-border: rgba(255, 255, 255, 0.28);
+      --panel-bg: rgba(255, 255, 255, 0.05);
+      --panel-border: rgba(255, 255, 255, 0.1);
+      --gradient-1: rgba(10, 20, 40, 0.6);
+      --gradient-2: rgba(30, 10, 40, 0.5);
+      --gradient-3: rgba(5, 15, 30, 0.55);
+      --gradient-4: rgba(20, 10, 35, 0.6);
+      --vignette-outer: rgba(0,0,0,0.7);
+      --vignette-inner: rgba(0,0,0,0.4);
+      --shadow-card: 0 8px 24px -6px rgba(0,0,0,0.35);
+      --shadow-card-hover: 0 14px 30px -6px rgba(0,0,0,0.5);
+      --shadow-social: 0 6px 18px -4px rgba(0,0,0,0.35);
+      --shadow-social-hover: 0 12px 28px -4px rgba(0,0,0,0.5);
+      --tiktok-bg: rgba(255, 255, 255, 0.06);
+      --tiktok-color: #f0f0f0;
+      --tiktok-border: rgba(255, 255, 255, 0.2);
+      --tiktok-hover-bg: rgba(255, 255, 255, 0.12);
+      --tiktok-hover-border: rgba(255, 255, 255, 0.4);
+      --tiktok-hover-color: #ffffff;
+      --text-shadow-title: 0 4px 24px rgba(0,0,0,0.6);
+      --text-shadow-tagline: 0 2px 8px rgba(0,0,0,0.6);
+      --text-shadow-btn: 0 2px 6px rgba(0,0,0,0.3);
+      --text-shadow-contact: 0 2px 6px rgba(0,0,0,0.4);
+      --text-shadow-list: 0 1px 4px rgba(0,0,0,0.4);
+      --text-shadow-hint: 0 2px 4px rgba(0,0,0,0.5);
+      --theme-toggle-bg: rgba(255,255,255,0.08);
+      --theme-toggle-border: rgba(255,255,255,0.2);
+      --theme-toggle-color: #ffffff;
+    }
+
+    /* ===== СВЕТЛАЯ ТЕМА ===== */
+    [data-theme="light"] {
+      --bg-base: #f5f5f7;
+      --text-primary: #1a1a1a;
+      --text-secondary: rgba(0,0,0,0.65);
+      --text-muted: rgba(0,0,0,0.45);
+      --card-bg: rgba(255, 255, 255, 0.55);
+      --card-border: rgba(0, 0, 0, 0.08);
+      --card-hover-bg: rgba(255, 255, 255, 0.75);
+      --card-hover-border: rgba(0, 0, 0, 0.18);
+      --panel-bg: rgba(255, 255, 255, 0.5);
+      --panel-border: rgba(0, 0, 0, 0.06);
+      --gradient-1: rgba(220, 225, 240, 0.5);
+      --gradient-2: rgba(235, 225, 245, 0.4);
+      --gradient-3: rgba(215, 225, 240, 0.45);
+      --gradient-4: rgba(230, 220, 240, 0.5);
+      --vignette-outer: rgba(255,255,255,0.4);
+      --vignette-inner: rgba(255,255,255,0.2);
+      --shadow-card: 0 8px 24px -6px rgba(0,0,0,0.08);
+      --shadow-card-hover: 0 14px 30px -6px rgba(0,0,0,0.12);
+      --shadow-social: 0 6px 18px -4px rgba(0,0,0,0.08);
+      --shadow-social-hover: 0 12px 28px -4px rgba(0,0,0,0.14);
+      --tiktok-bg: rgba(0, 0, 0, 0.04);
+      --tiktok-color: #1a1a1a;
+      --tiktok-border: rgba(0, 0, 0, 0.12);
+      --tiktok-hover-bg: rgba(0, 0, 0, 0.08);
+      --tiktok-hover-border: rgba(0, 0, 0, 0.25);
+      --tiktok-hover-color: #000000;
+      --text-shadow-title: 0 2px 12px rgba(0,0,0,0.1);
+      --text-shadow-tagline: 0 1px 4px rgba(0,0,0,0.1);
+      --text-shadow-btn: none;
+      --text-shadow-contact: none;
+      --text-shadow-list: none;
+      --text-shadow-hint: none;
+      --theme-toggle-bg: rgba(0,0,0,0.06);
+      --theme-toggle-border: rgba(0,0,0,0.15);
+      --theme-toggle-color: #1a1a1a;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    /* ===== ФОНОВАЯ КАРТИНКА (параллакс) ===== */
+    .bg-layer {
+      position: fixed;
+      inset: -30px;
+      z-index: 0;
+      background-image: url('bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: transform 0.15s ease-out, filter 0.5s ease;
+      will-change: transform;
+    }
+
+    /* В светлой теме фон слегка светлее */
+    [data-theme="light"] .bg-layer {
+      filter: brightness(1.3) saturate(0.8);
+    }
+
+    /* ===== АНИМИРОВАННЫЙ ГРАДИЕНТ ===== */
+    .gradient-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        135deg,
+        var(--gradient-1) 0%,
+        var(--gradient-2) 30%,
+        var(--gradient-3) 60%,
+        var(--gradient-4) 100%
+      );
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease-in-out infinite;
+      pointer-events: none;
+      transition: background 0.5s ease;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 0%; }
+      25% { background-position: 100% 0%; }
+      50% { background-position: 100% 100%; }
+      75% { background-position: 0% 100%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    /* ===== ВИНЬЕТКА ===== */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      box-shadow: 
+        inset 0 0 200px 80px var(--vignette-outer),
+        inset 0 0 80px 30px var(--vignette-inner);
+      transition: box-shadow 0.5s ease;
+    }
+
+    /* ===== КНОПКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ ===== */
+    .theme-toggle {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 100;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--theme-toggle-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--theme-toggle-border);
+      color: var(--theme-toggle-color);
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-social);
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.08);
+      box-shadow: var(--shadow-social-hover);
+    }
+
+    .theme-toggle .icon-sun,
+    .theme-toggle .icon-moon {
+      position: absolute;
+      transition: opacity 0.3s ease, transform 0.4s ease;
+    }
+
+    .theme-toggle .icon-sun {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.5);
+    }
+
+    .theme-toggle .icon-moon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    /* В светлой теме — показываем солнце */
+    [data-theme="light"] .theme-toggle .icon-sun {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    [data-theme="light"] .theme-toggle .icon-moon {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.5);
+    }
+
+    /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+    .wrapper {
+      position: relative;
+      z-index: 5;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    /* ===== АНИМАЦИИ ПОЯВЛЕНИЯ ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+    .delay-6 { transition-delay: 0.6s; }
+    .delay-7 { transition-delay: 0.7s; }
+    .delay-8 { transition-delay: 0.8s; }
+
+    /* --- Шапка --- */
+    .header {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      text-shadow: var(--text-shadow-title);
+      margin-bottom: 0.4rem;
+      transition: color 0.5s ease, text-shadow 0.5s ease;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      text-shadow: var(--text-shadow-tagline);
+      transition: color 0.5s ease, text-shadow 0.5s ease;
+    }
+
+    /* --- Сетка кнопок --- */
+    .buttons-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .service-btn {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 1.2rem;
+      padding: 1.3rem 1.8rem;
+      font-size: 1.15rem;
+      font-weight: 440;
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-card);
+      letter-spacing: -0.01em;
+      text-shadow: var(--text-shadow-btn);
+    }
+
+    .service-btn:hover {
+      background: var(--card-hover-bg);
+      border-color: var(--card-hover-border);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .btn-arrow {
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      transition: transform 0.3s ease, color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .service-btn.active .btn-arrow {
+      transform: rotate(180deg);
+      color: var(--text-primary);
+    }
+
+    /* --- Выпадающий контейнер --- */
+    .detail-panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--panel-border);
+      border-radius: 1rem;
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.45s ease, opacity 0.35s ease, padding 0.35s ease, margin-top 0.3s ease, background 0.5s ease, border-color 0.5s ease;
+      margin-top: 0;
+      box-shadow: inset 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .detail-panel.open {
+      max-height: 600px;
+      opacity: 1;
+      padding: 1.6rem 1.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .detail-price {
+      font-size: 2rem;
+      font-weight: 550;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 1.2rem;
+      text-shadow: var(--text-shadow-title);
+      transition: color 0.5s ease;
+    }
+
+    .detail-price span {
+      color: var(--text-muted);
+      font-weight: 350;
+      font-size: 1rem;
+      margin-left: 0.3rem;
+    }
+
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .detail-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      text-shadow: var(--text-shadow-list);
+      line-height: 1.5;
+      transition: color 0.5s ease;
+    }
+
+    .detail-list li::before {
+      content: "✦";
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      margin-top: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    /* --- Контакты --- */
+    .footer-section {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .contact-title {
+      color: var(--text-secondary);
+      font-weight: 350;
+      font-size: 1rem;
+      text-shadow: var(--text-shadow-contact);
+      letter-spacing: 0.03em;
+      transition: color 0.5s ease;
+    }
+
+    .contact-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1.6rem;
+      border-radius: 3rem;
+      font-size: 0.95rem;
+      font-weight: 450;
+      text-decoration: none;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
+      letter-spacing: 0.01em;
+      box-shadow: var(--shadow-social);
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-social-hover);
+    }
+
+    .btn-telegram {
+      background: rgba(0, 136, 204, 0.15);
+      color: #7ec8f8;
+      border-color: rgba(0, 136, 204, 0.35);
+    }
+
+    .btn-telegram:hover {
+      background: rgba(0, 136, 204, 0.25);
+      border-color: rgba(0, 136, 204, 0.6);
+      color: #a3d9ff;
+      box-shadow: 0 8px 24px rgba(0, 136, 204, 0.2);
+    }
+
+    .btn-tiktok {
+      background: var(--tiktok-bg);
+      color: var(--tiktok-color);
+      border-color: var(--tiktok-border);
+      transition: all 0.3s ease;
+    }
+
+    .btn-tiktok:hover {
+      background: var(--tiktok-hover-bg);
+      border-color: var(--tiktok-hover-border);
+      color: var(--tiktok-hover-color);
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1);
+    }
+
+    .social-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      letter-spacing: 0.03em;
+      text-shadow: var(--text-shadow-hint);
+      text-align: center;
+      transition: color 0.5s ease;
+    }
+
+    @media (max-width: 500px) {
+      .wrapper {
+        padding: 2rem 1rem 3rem;
+      }
+      .service-btn {
+        padding: 1.1rem 1.3rem;
+        font-size: 1rem;
+      }
+      .detail-panel.open {
+        padding: 1.2rem 1.3rem;
+      }
+      .detail-price {
+        font-size: 1.5rem;
+      }
+      .social-btn {
+        padding: 0.7rem 1.4rem;
+        font-size: 0.9rem;
+      }
+      .theme-toggle {
+        top: 1rem;
+        right: 1rem;
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Фоновая картинка с параллаксом -->
+  <div class="bg-layer" id="bgLayer"></div>
+
+  <!-- Анимированный градиент -->
+  <div class="gradient-overlay"></div>
+
+  <!-- Виньетка по краям -->
+  <div class="vignette"></div>
+
+  <!-- ===== КНОПКА ПЕРЕКЛЮЧЕНИЯ ТЕМЫ ===== -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+    <span class="icon-sun">☀️</span>
+    <span class="icon-moon">🌙</span>
+  </button>
+
+  <!-- Контент -->
+  <div class="wrapper">
+
+    <!-- Заголовок -->
+    <div class="header fade-up delay-1">
+      <h1>Items & Prices</h1>
+      <p class="tagline">Оплата и пункты контента</p>
+    </div>
+
+    <!-- Кнопки услуг -->
+    <div class="buttons-grid">
+
+      <!-- Услуга 1 -->
+      <div class="fade-up delay-2">
+        <button class="service-btn" onclick="toggleDetail(this)" aria-expanded="false">
+          <span>🥤 Работа на кружках (соло с лицом)</span>
+          <span class="btn-arrow">▾</span>
+        </button>
+        <div class="detail-panel">
+          <div class="detail-price">210 000 ₸<span>· тенге</span></div>
+          <ul class="detail-list">
+            <li>На кружках обязательно видно лицо и выполненную работу</li>
+            <li>Всего 8 кружков — по одному на каждую позу</li>
+            <li>Съёмка возможна на любой локации</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Услуга 2 -->
+      <div class="fade-up delay-3">
+        <button class="service-btn" onclick="toggleDetail(this)" aria-expanded="false">
+          <span>🥤 Работа на кружках (соло без лица)</span>
+          <span class="btn-arrow">▾</span>
+        </button>
+        <div class="detail-panel">
+          <div class="detail-price">160 000 ₸<span>· тенге</span></div>
+          <ul class="detail-list">
+            <li>Только выполненная работа — лицо не показывается</li>
+            <li>15 фотографий, позы любые</li>
+            <li>Локация — на ваш выбор</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Услуга 3 -->
+      <div class="fade-up delay-4">
+        <button class="service-btn" onclick="toggleDetail(this)" aria-expanded="false">
+          <span>🎥 Работа на видео (соло)</span>
+          <span class="btn-arrow">▾</span>
+        </button>
+        <div class="detail-panel">
+          <div class="detail-price">340 000 ₸<span>· тенге</span></div>
+          <ul class="detail-list">
+            <li>Видео с чёткой, детальной картинкой</li>
+            <li>Длительность — не менее 8 минут, до вашего завершения</li>
+            <li>Окончание и пруф обязательно присутствуют в видео</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Услуга 4 -->
+      <div class="fade-up delay-5">
+        <button class="service-btn" onclick="toggleDetail(this)" aria-expanded="false">
+          <span>📸 Работа на фотографиях (соло)</span>
+          <span class="btn-arrow">▾</span>
+        </button>
+        <div class="detail-panel">
+          <div class="detail-price">180 000 – 250 000 ₸<span>· тенге</span></div>
+          <ul class="detail-list">
+            <li>С лицом или без — цена варьируется в зависимости от этого</li>
+            <li>15 тщательных фотографий</li>
+            <li>Каждая деталь хорошо просматривается</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Услуга 5 -->
+      <div class="fade-up delay-6">
+        <button class="service-btn" onclick="toggleDetail(this)" aria-expanded="false">
+          <span>🎬 Работа на видео (парочка)</span>
+          <span class="btn-arrow">▾</span>
+        </button>
+        <div class="detail-panel">
+          <div class="detail-price">780 000 ₸<span>· тенге</span></div>
+          <ul class="detail-list">
+            <li>Можно с лицом или без — влияет на стоимость</li>
+            <li>Несколько поз, телефон держать устойчиво, чтобы всё было видно</li>
+            <li>Окончание и пруф обоих участников — обязательны в видео</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Контакты -->
+    <div class="footer-section fade-up delay-7">
+      <p class="contact-title">Связаться со мной</p>
+      <div class="contact-buttons">
+        <a href="https://t.me/placeeery" class="social-btn btn-telegram" target="_blank">
+          <span class="social-icon">✈️</span>
+          <span>Telegram</span>
+        </a>
+        <a href="https://tiktok.com/@vertigo__" class="social-btn btn-tiktok" target="_blank">
+          <span class="social-icon">🎵</span>
+          <span>TikTok</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== ПЕРЕКЛЮЧЕНИЕ ТЕМЫ =====
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    // Проверяем сохранённую тему
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      html.setAttribute('data-theme', 'light');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      if (currentTheme === 'light') {
+        html.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        html.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      }
+    });
+
+    // ===== ПЛАВНОЕ ПОЯВЛЕНИЕ ПРИ ЗАГРУЗКЕ =====
+    document.addEventListener('DOMContentLoaded', function() {
+      const fadeElements = document.querySelectorAll('.fade-up');
+      setTimeout(() => {
+        fadeElements.forEach(element => {
+          element.classList.add('visible');
+        });
+      }, 100);
+    });
+
+    // ===== ПАРАЛЛАКС-ЭФФЕКТ =====
+    const bgLayer = document.getElementById('bgLayer');
+    let mouseX = 0;
+    let mouseY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    const ease = 0.08;
+
+    document.addEventListener('mousemove', function(e) {
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+      const maxMove = 18;
+      
+      mouseX = ((e.clientX - centerX) / centerX) * maxMove;
+      mouseY = ((e.clientY - centerY) / centerY) * maxMove;
+    });
+
+    function animateParallax() {
+      currentX += (mouseX - currentX) * ease;
+      currentY += (mouseY - currentY) * ease;
+      
+      bgLayer.style.transform = `translate(${currentX}px, ${currentY}px)`;
+      
+      requestAnimationFrame(animateParallax);
+    }
+
+    animateParallax();
+
+    // ===== ЛОГИКА РАСКРЫТИЯ УСЛУГ =====
+    function toggleDetail(button) {
+      const panel = button.nextElementSibling;
+      const isOpen = panel.classList.contains('open');
+
+      document.querySelectorAll('.detail-panel').forEach(p => p.classList.remove('open'));
+      document.querySelectorAll('.service-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isOpen) {
+        panel.classList.add('open');
+        button.classList.add('active');
+        button.setAttribute('aria-expanded', 'true');
+        
+        setTimeout(() => {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+      }
+    }
+
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.service-btn') && !e.target.closest('.detail-panel')) {
+        document.querySelectorAll('.detail-panel').forEach(p => p.classList.remove('open'));
+        document.querySelectorAll('.service-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
